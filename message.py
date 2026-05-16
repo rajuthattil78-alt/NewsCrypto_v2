@@ -1,6 +1,6 @@
 """
 Multi-Language Messages Module
-Professional messaging for the Quantum Crypto bot with advanced HTML formatting
+Professional messaging for Nexus Analytics with advanced HTML formatting
 """
 
 LANGUAGES = {
@@ -16,202 +16,154 @@ LANGUAGES = {
 
 MESSAGES = {
     "en": {
-        # Intro
         "welcome": (
-            "<blockquote><b>✦ QUANTUM TOKEN PRO ✦</b></blockquote>\n\n"
-            "<b>Get latest news About tokens and blockchain world!✨</b>\n\n"
-            "Get real-time market data, institutional insights, and precision conversion tools instantly.\n\n<i>Powered by CoinGecko APIs</i>"
+            "<blockquote><b>✦ NEXUS ANALYTICS ✦</b></blockquote>\n\n"
+            "<b>Advanced Market Data Terminal</b>\n\n"
+            "<pre>STATUS: ONLINE\n"
+            "MODULES: ACTIVE</pre>\n\n"
+            "<i>Select an operational module below:</i>"
         ),
         "choose_language": (
-            "<blockquote><b>🌍 SYSTEM LANGUAGE SETUP</b></blockquote>\n\n"
-            "<i>Please select your preferred operational language below:</i>"
+            "<blockquote><b>🌍 REGIONAL SETTINGS</b></blockquote>\n\n"
+            "<i>Select system language interface:</i>"
         ),
         "language_saved": (
-            "<blockquote><b>✅ PREFERENCE SAVED</b></blockquote>\n\n"
-            "<i>Your interface language has been successfully updated.</i>"
+            "<blockquote><b>✅ PREFERENCE UPDATED</b></blockquote>\n\n"
+            "<i>System language has been configured.</i>"
         ),
-        
-        # Main Menu
         "main_menu": (
-            "<blockquote><b>❖ MAIN DASHBOARD</b></blockquote>\n\n"
-            "<b>📊 Live Market</b> <code>—</code> <i>Track top digital assets</i>\n"
-            "<b>📰 Global News</b> <code>—</code> <i>Real-time market intelligence</i>\n"
-            "<b>🔁 Exchange Hub</b> <code>—</code> <i>High-precision swap engine</i>\n"
-            "<b>⚙️ Parameters</b> <code>—</code> <i>System configuration</i>\n\n"
-            "<i>Awaiting your command...</i>"
+            "<blockquote><b>❖ MAIN CONSOLE</b></blockquote>\n\n"
+            "<i>Awaiting command input...</i>"
         ),
-        
-        # Buttons
-        "prices_button": "📊 Live Market",
+        "prices_button": "📊 Market Data",
         "news_button": "📰 News Feed",
-        "converter_button": "🔁 Convert Hub",
-        "settings_button": "⚙️ Parameters",
-        "help_button": "❓ System Help",
+        "converter_button": "🔁 Exchange Engine",
+        "settings_button": "⚙️ System Settings",
+        "help_button": "❓ Manual",
         "back_button": "⬅️ Return",
         "refresh_button": "🔄 Sync Data",
-        "home_button": "🏠 Dashboard",
+        "home_button": "🏠 Console",
         
-        # Prices
         "prices_title": (
-            "<blockquote><b>📊 MARKET WATCH</b></blockquote>\n\n"
-            "<i>Select an asset to view real-time metrics and 24-hour momentum.</i>"
+            "<blockquote><b>📊 MARKET ANALYTICS</b></blockquote>\n\n"
+            "<i>Select a tracked asset to view real-time data metrics.</i>"
         ),
         "coin_detail_header": "<blockquote><b>{emoji} {name} ({symbol})</b></blockquote>",
         "price_label": "❖ <b>Spot Price:</b>",
         "change_label": "❖ <b>24h Delta:</b>",
-        "high_label": "📈 <b>24h Peak:</b>",
-        "low_label": "📉 <b>24h Floor:</b>",
+        "high_label": "📈 <b>24h High:</b>",
+        "low_label": "📉 <b>24h Low:</b>",
         "market_cap_label": "🌍 <b>Valuation:</b>",
-        "volume_label": "💸 <b>Volume:</b>",
-        "source_label": "<pre>⚡ Data stream verified via CoinGecko API</pre>",
+        "volume_label": "💸 <b>24h Volume:</b>",
+        "source_label": "<pre>Source: Verified Exchange APIs</pre>",
         
-        # Chart
         "generating_chart": (
-            "<blockquote><b>📊 COMPILING ANALYTICS...</b></blockquote>\n"
-            "<i>Rendering 24-hour visual momentum matrix. Please stand by.</i>"
+            "<blockquote><b>📊 COMPILING DATA MATRIX...</b></blockquote>\n"
+            "<i>Processing 24-hour visual chart. Please stand by.</i>"
         ),
-        "chart_ready": "<blockquote><b>📈 TECHNICAL CHART ACQUIRED</b></blockquote>",
+        "chart_ready": "<blockquote><b>📈 TECHNICAL CHART RENDERED</b></blockquote>",
         "chart_error": (
             "<blockquote><b>⚠️ SYSTEM ALERT</b></blockquote>\n\n"
-            "<i>Visualization engine temporarily offline. Retrying connection...</i>"
+            "<i>Visualization engine unavailable. Retrying...</i>"
         ),
         
-        # News
         "news_prompt": (
-            "<blockquote><b>📰 INTELLIGENCE FEED</b></blockquote>\n\n"
-            "<i>Activate push notifications for critical market shifts and global headlines.</i>\n\n"
-            "Initialize alerts?"
+            "<blockquote><b>📰 DATA FEED CONFIGURATION</b></blockquote>\n\n"
+            "<i>Enable automated alerts for critical market updates.</i>"
         ),
         "news_enabled": (
             "<blockquote><b>✅ ALERTS ACTIVE</b></blockquote>\n\n"
-            "<i>Monitoring global feeds. You will be notified of major market events.</i>"
+            "<i>Monitoring protocols initiated.</i>"
         ),
         "news_disabled": (
             "<blockquote><b>🔕 ALERTS SUSPENDED</b></blockquote>\n\n"
-            "<i>Manual interface access required for news updates.</i>"
+            "<i>Automated notifications disabled.</i>"
         ),
         "fetching_news": (
-            "<blockquote><b>⏳ ACCESSING DATABANKS...</b></blockquote>\n"
-            "<i>Syncing latest geopolitical and market intelligence.</i>"
+            "<blockquote><b>⏳ QUERYING DATABASES...</b></blockquote>\n"
+            "<i>Retrieving latest market intelligence reports.</i>"
         ),
         "news_unavailable": (
-            "<blockquote><b>⚠️ FEED DISCONNECTED</b></blockquote>\n\n"
-            "<i>Unable to establish secure link with news servers.</i>"
+            "<blockquote><b>⚠️ FEED ERROR</b></blockquote>\n\n"
+            "<i>Unable to reach data sources. Try again later.</i>"
         ),
-        "latest_news": "<blockquote><b>📰 GLOBAL MARKET INTELLIGENCE</b></blockquote>",
+        "latest_news": "<blockquote><b>📰 GLOBAL INTELLIGENCE</b></blockquote>",
         "news_item": "✦ <a href=\"{link}\"><b>{title}</b></a>",
         "no_news": (
             "<blockquote><b>📭 NO NEW REPORTS</b></blockquote>\n\n"
-            "<i>The intelligence feed is currently dormant.</i>"
+            "<i>Intelligence feed is current.</i>"
         ),
         
-        # Converter
         "converter_title": (
-            "<blockquote><b>🔁 EXCHANGE ENGINE</b></blockquote>\n\n"
-            "<i>Initialize high-precision fiat and digital asset conversion.</i>"
+            "<blockquote><b>🔁 CONVERSION ENGINE</b></blockquote>\n\n"
+            "<i>High-precision digital asset calculator.</i>"
         ),
         "select_coin": (
-            "<blockquote><b>🪙 PHASE 1: ASSET SELECTION</b></blockquote>\n\n"
-            "<i>Designate the primary asset for conversion.</i>"
+            "<blockquote><b>🪙 STEP 1: SOURCE ASSET</b></blockquote>\n\n"
+            "<i>Select the asset to convert from.</i>"
         ),
         "select_type": (
-            "<blockquote><b>💱 PHASE 2: TARGET CLASSIFICATION</b></blockquote>\n\n"
-            "<i>Select destination asset class (Fiat Reserve or Digital Asset).</i>"
+            "<blockquote><b>💱 STEP 2: TARGET CLASS</b></blockquote>\n\n"
+            "<i>Select the destination category.</i>"
         ),
         "select_target": (
-            "<blockquote><b>💵 PHASE 3: DESTINATION ASSET</b></blockquote>\n\n"
-            "<i>Designate specific target currency.</i>"
+            "<blockquote><b>💵 STEP 3: DESTINATION ASSET</b></blockquote>\n\n"
+            "<i>Select the specific target currency.</i>"
         ),
         "enter_amount": (
-            "<blockquote><b>✍️ PHASE 4: QUANTITY</b></blockquote>\n\n"
-            "<i>Specify the volume of <b>{coin}</b> to process.</i>\n\n"
-            "<pre>Awaiting numeric input...</pre>"
+            "<blockquote><b>✍️ STEP 4: QUANTITY INPUT</b></blockquote>\n\n"
+            "<i>Enter the volume of <b>{coin}</b> to calculate.</i>\n\n"
+            "<pre>Awaiting numeric value...</pre>"
         ),
         
-        # Conversion buttons
-        "to_fiat_button": "💵 Fiat Reserve",
+        "to_fiat_button": "💵 Fiat Currency",
         "to_crypto_button": "🪙 Digital Asset",
         
-        # Conversion results
         "conversion_result": (
-            "<blockquote><b>✅ TRANSACTION CALCULATED</b></blockquote>\n\n"
-            "<pre>{amount} {coin_symbol}\n"
-            "   ⋮\n"
-            "{result} {target_symbol}</pre>\n\n"
-            "<i>Rate synchronized via local memory cache.</i>"
+            "<blockquote><b>✅ CALCULATION COMPLETE</b></blockquote>\n\n"
+            "<pre>{amount} {coin_symbol}\n   ↓\n{result} {target_symbol}</pre>\n\n"
+            "<i>Rates synced via local data cache.</i>"
         ),
         "invalid_amount": (
-            "<blockquote><b>⚠️ SYNTAX ERROR</b></blockquote>\n\n"
-            "<i>Invalid volume specified. Please input a positive numeric value.</i>"
+            "<blockquote><b>⚠️ INPUT ERROR</b></blockquote>\n\n"
+            "<i>Please provide a valid positive number.</i>"
         ),
         "conversion_error": (
-            "<blockquote><b>❌ PROCESSING FAILURE</b></blockquote>\n\n"
-            "<i>Market data sync incomplete. Please reset and try again.</i>"
+            "<blockquote><b>❌ CALCULATION FAILED</b></blockquote>\n\n"
+            "<i>Market rates unavailable. Please reset.</i>"
         ),
         
-        # Settings
         "settings_title": (
-            "<blockquote><b>⚙️ SYSTEM PREFERENCES</b></blockquote>\n\n"
-            "<i>Configure operational parameters and interface settings.</i>"
+            "<blockquote><b>⚙️ SYSTEM SETTINGS</b></blockquote>\n\n"
+            "<i>Configure operational parameters.</i>"
         ),
-        "language_button": "🌍 Regional Settings",
-        "news_toggle_button": "🔔 Push Alerts",
-        "news_status": "<blockquote><b>🔔 ALERTS STATUS:</b> {status}</blockquote>",
-        "on": "<code>[ ACTIVE ]</code>",
-        "off": "<code>[ OFFLINE ]</code>",
+        "language_button": "🌍 Regional Setup",
+        "news_toggle_button": "🔔 Automated Alerts",
+        "news_status": "<blockquote><b>⚙️ SETTINGS DASHBOARD</b></blockquote>\n\n<pre>Alert Status: {status}</pre>",
+        "on": "[ ACTIVE ]",
+        "off": "[ OFFLINE ]",
         
-        # Errors
-        "error_timeout": (
-            "<blockquote><b>⏱️ LATENCY EXCEEDED</b></blockquote>\n\n"
-            "<i>Server response timeframe breached. Connection severed.</i>"
-        ),
-        "error_connection": (
-            "<blockquote><b>🌐 UPLINK FAILED</b></blockquote>\n\n"
-            "<i>Unable to establish secure connection to external APIs.</i>"
-        ),
-        "error_generic": (
-            "<blockquote><b>❌ CRITICAL ERROR</b></blockquote>\n\n"
-            "<i>An unexpected anomaly occurred within the system.</i>"
-        ),
+        "error_timeout": "<blockquote><b>⏱️ TIMEOUT ERROR</b></blockquote>\n\n<i>Server response time exceeded.</i>",
+        "error_connection": "<blockquote><b>🌐 CONNECTION ERROR</b></blockquote>\n\n<i>Unable to connect to external data sources.</i>",
+        "error_generic": "<blockquote><b>❌ SYSTEM ERROR</b></blockquote>\n\n<i>An unexpected anomaly occurred.</i>",
         
-        # Status messages
         "typing": "typing",
         "uploading": "uploading photo",
     },
-    
-        "ru": {
-        "welcome": (
-            "<blockquote><b>✦ QUANTUM TOKEN PRO ✦</b></blockquote>\n\n"
-            "Ваш элитный командный центр. Мгновенный доступ к рыночным данным, аналитике и инструментам точной конвертации."
-        ),
-        "choose_language": (
-            "<blockquote><b>🌍 ЯЗЫК СИСТЕМЫ</b></blockquote>\n\n"
-            "<i>Выберите предпочитаемый язык интерфейса:</i>"
-        ),
-        "language_saved": (
-            "<blockquote><b>✅ НАСТРОЙКИ СОХРАНЕНЫ</b></blockquote>\n\n"
-            "<i>Язык интерфейса успешно обновлен.</i>"
-        ),
-        "main_menu": (
-            "<blockquote><b>❖ ГЛАВНАЯ ПАНЕЛЬ</b></blockquote>\n\n"
-            "<b>📊 Рынок онлайн</b> <code>—</code> <i>Отслеживание активов</i>\n"
-            "<b>📰 Лента новостей</b> <code>—</code> <i>Глобальная аналитика</i>\n"
-            "<b>🔁 Обменник</b> <code>—</code> <i>Система конвертации</i>\n"
-            "<b>⚙️ Параметры</b> <code>—</code> <i>Настройки системы</i>\n\n"
-            "<i>Ожидание команды...</i>"
-        ),
-        "prices_button": "📊 Рынок онлайн",
-        "news_button": "📰 Лента новостей",
+    "ru": {
+        "welcome": "<blockquote><b>✦ NEXUS ANALYTICS ✦</b></blockquote>\n\n<b>Аналитический Терминал</b>\n\n<pre>СТАТУС: ОНЛАЙН\nМОДУЛИ: АКТИВНЫ</pre>\n\n<i>Выберите операционный модуль:</i>",
+        "choose_language": "<blockquote><b>🌍 РЕГИОНАЛЬНЫЕ НАСТРОЙКИ</b></blockquote>\n\n<i>Выберите язык системы:</i>",
+        "language_saved": "<blockquote><b>✅ НАСТРОЙКИ ОБНОВЛЕНЫ</b></blockquote>",
+        "main_menu": "<blockquote><b>❖ ГЛАВНАЯ ПАНЕЛЬ</b></blockquote>\n\n<i>Ожидание команды...</i>",
+        "prices_button": "📊 Данные рынка",
+        "news_button": "📰 Новости",
         "converter_button": "🔁 Обменник",
-        "settings_button": "⚙️ Параметры",
-        "help_button": "❓ Справка",
-        "back_button": "⬅️ Возврат",
-        "refresh_button": "🔄 Синхронизация",
-        "home_button": "🏠 Панель",
-        "prices_title": (
-            "<blockquote><b>📊 ОБЗОР РЫНКА</b></blockquote>\n\n"
-            "<i>Выберите актив для просмотра метрик и динамики за 24ч.</i>"
-        ),
+        "settings_button": "⚙️ Настройки",
+        "help_button": "❓ Инструкция",
+        "back_button": "⬅️ Назад",
+        "refresh_button": "🔄 Обновить",
+        "home_button": "🏠 Главная",
+        "prices_title": "<blockquote><b>📊 АНАЛИТИКА РЫНКА</b></blockquote>\n\n<i>Выберите актив для просмотра данных.</i>",
         "coin_detail_header": "<blockquote><b>{emoji} {name} ({symbol})</b></blockquote>",
         "price_label": "❖ <b>Текущая цена:</b>",
         "change_label": "❖ <b>Дельта (24ч):</b>",
@@ -219,129 +171,135 @@ MESSAGES = {
         "low_label": "📉 <b>Минимум (24ч):</b>",
         "market_cap_label": "🌍 <b>Капитализация:</b>",
         "volume_label": "💸 <b>Объём (24ч):</b>",
-        "source_label": "<pre>⚡ Данные верифицированы через CoinGecko API</pre>",
-        "generating_chart": (
-            "<blockquote><b>📊 КОМПИЛЯЦИЯ АНАЛИТИКИ...</b></blockquote>\n"
-            "<i>Отрисовка визуальной матрицы. Пожалуйста, подождите.</i>"
-        ),
-        "chart_ready": "<blockquote><b>📈 ТЕХНИЧЕСКИЙ ГРАФИК ПОЛУЧЕН</b></blockquote>",
-        "chart_error": (
-            "<blockquote><b>⚠️ СИСТЕМНОЕ ПРЕДУПРЕЖДЕНИЕ</b></blockquote>\n\n"
-            "<i>Подсистема визуализации недоступна. Повторная попытка...</i>"
-        ),
-        "news_prompt": (
-            "<blockquote><b>📰 ИНФОРМАЦИОННАЯ ЛЕНТА</b></blockquote>\n\n"
-            "<i>Активировать push-уведомления о критических изменениях рынка?</i>"
-        ),
-        "news_enabled": (
-            "<blockquote><b>✅ УВЕДОМЛЕНИЯ АКТИВНЫ</b></blockquote>\n\n"
-            "<i>Мониторинг запущен. Вы будете получать оповещения.</i>"
-        ),
-        "news_disabled": (
-            "<blockquote><b>🔕 УВЕДОМЛЕНИЯ ПРИОСТАНОВЛЕНЫ</b></blockquote>\n\n"
-            "<i>Требуется ручной запрос для обновления новостей.</i>"
-        ),
-        "fetching_news": (
-            "<blockquote><b>⏳ ОБРАЩЕНИЕ К БАЗАМ ДАННЫХ...</b></blockquote>\n"
-            "<i>Синхронизация рыночной разведки.</i>"
-        ),
-        "news_unavailable": (
-            "<blockquote><b>⚠️ СВЯЗЬ ПРЕРВАНА</b></blockquote>\n\n"
-            "<i>Невозможно установить соединение с серверами новостей.</i>"
-        ),
-        "latest_news": "<blockquote><b>📰 ГЛОБАЛЬНАЯ АНАЛИТИКА РЫНКА</b></blockquote>",
-        "converter_title": (
-            "<blockquote><b>🔁 СИСТЕМА КОНВЕРТАЦИИ</b></blockquote>\n\n"
-            "<i>Инициализация точного расчета курсов активов.</i>"
-        ),
-        "select_coin": (
-            "<blockquote><b>🪙 ЭТАП 1: ВЫБОР АКТИВА</b></blockquote>\n\n"
-            "<i>Укажите исходный актив для транзакции.</i>"
-        ),
-        "select_type": (
-            "<blockquote><b>💱 ЭТАП 2: КЛАССИФИКАЦИЯ</b></blockquote>\n\n"
-            "<i>Выберите целевой класс (Фиатный резерв или Цифровой актив).</i>"
-        ),
-        "select_target": (
-            "<blockquote><b>💵 ЭТАП 3: ЦЕЛЕВОЙ АКТИВ</b></blockquote>\n\n"
-            "<i>Укажите конкретную валюту назначения.</i>"
-        ),
-        "enter_amount": (
-            "<blockquote><b>✍️ ЭТАП 4: ОБЪЁМ</b></blockquote>\n\n"
-            "<i>Укажите количество <b>{coin}</b> для обработки.</i>\n\n"
-            "<pre>Ожидание числового ввода...</pre>"
-        ),
-        "to_fiat_button": "💵 Фиатный резерв",
-        "to_crypto_button": "🪙 Цифровой актив",
-        "conversion_result": (
-            "<blockquote><b>✅ РАСЧЕТ ЗАВЕРШЕН</b></blockquote>\n\n"
-            "<pre>{amount} {coin_symbol}\n"
-            "   ⋮\n"
-            "{result} {target_symbol}</pre>\n\n"
-            "<i>Курс синхронизирован через локальный кэш.</i>"
-        ),
-        "invalid_amount": (
-            "<blockquote><b>⚠️ ОШИБКА СИНТАКСИСА</b></blockquote>\n\n"
-            "<i>Недопустимый объем. Введите положительное число.</i>"
-        ),
-        "conversion_error": (
-            "<blockquote><b>❌ СБОЙ ПРОЦЕССА</b></blockquote>\n\n"
-            "<i>Данные рынка не синхронизированы. Повторите попытку.</i>"
-        ),
-        "settings_title": (
-            "<blockquote><b>⚙️ ПАРАМЕТРЫ СИСТЕМЫ</b></blockquote>\n\n"
-            "<i>Конфигурация рабочих параметров системы.</i>"
-        ),
-        "language_button": "🌍 Языковые настройки",
-        "news_toggle_button": "🔔 Push-уведомления",
-        "news_status": "<blockquote><b>🔔 СТАТУС УВЕДОМЛЕНИЙ:</b> {status}</blockquote>",
-        "on": "<code>[ АКТИВНО ]</code>",
-        "off": "<code>[ ОТКЛЮЧЕНО ]</code>",
+        "source_label": "<pre>Источник: Verified Exchange APIs</pre>",
+        "generating_chart": "<blockquote><b>📊 КОМПИЛЯЦИЯ ДАННЫХ...</b></blockquote>\n<i>Обработка графика. Пожалуйста, подождите.</i>",
+        "chart_ready": "<blockquote><b>📈 ГРАФИК ГОТОВ</b></blockquote>",
+        "chart_error": "<blockquote><b>⚠️ СИСТЕМНОЕ ПРЕДУПРЕЖДЕНИЕ</b></blockquote>\n\n<i>Система визуализации недоступна. Повторите попытку.</i>",
+        "news_prompt": "<blockquote><b>📰 НАСТРОЙКИ ОПОВЕЩЕНИЙ</b></blockquote>",
+        "news_enabled": "<blockquote><b>✅ ОПОВЕЩЕНИЯ АКТИВНЫ</b></blockquote>",
+        "news_disabled": "<blockquote><b>🔕 ОПОВЕЩЕНИЯ ОТКЛЮЧЕНЫ</b></blockquote>",
+        "fetching_news": "<blockquote><b>⏳ ПОИСК ДАННЫХ...</b></blockquote>",
+        "news_unavailable": "<blockquote><b>⚠️ ОШИБКА СВЯЗИ</b></blockquote>",
+        "latest_news": "<blockquote><b>📰 ГЛОБАЛЬНЫЕ ДАННЫЕ</b></blockquote>",
+        "news_item": "✦ <a href=\"{link}\"><b>{title}</b></a>",
+        "no_news": "<blockquote><b>📭 НЕТ НОВЫХ ОТЧЕТОВ</b></blockquote>",
+        "converter_title": "<blockquote><b>🔁 СИСТЕМА КОНВЕРТАЦИИ</b></blockquote>\n\n<i>Калькулятор цифровых активов.</i>",
+        "select_coin": "<blockquote><b>🪙 ШАГ 1: ИСХОДНЫЙ АКТИВ</b></blockquote>",
+        "select_type": "<blockquote><b>💱 ШАГ 2: ЦЕЛЕВОЙ КЛАСС</b></blockquote>",
+        "select_target": "<blockquote><b>💵 ШАГ 3: АКТИВ НАЗНАЧЕНИЯ</b></blockquote>",
+        "enter_amount": "<blockquote><b>✍️ ШАГ 4: ВВОД ОБЪЕМА</b></blockquote>\n\n<i>Введите объем <b>{coin}</b>:</i>\n\n<pre>Ожидание значения...</pre>",
+        "to_fiat_button": "💵 Фиатная Валюта",
+        "to_crypto_button": "🪙 Цифровой Актив",
+        "conversion_result": "<blockquote><b>✅ РАСЧЕТ ЗАВЕРШЕН</b></blockquote>\n\n<pre>{amount} {coin_symbol}\n   ↓\n{result} {target_symbol}</pre>",
+        "invalid_amount": "<blockquote><b>⚠️ ОШИБКА ВВОДА</b></blockquote>\n\n<i>Пожалуйста, введите положительное число.</i>",
+        "conversion_error": "<blockquote><b>❌ ОШИБКА РАСЧЕТА</b></blockquote>",
+        "settings_title": "<blockquote><b>⚙️ НАСТРОЙКИ СИСТЕМЫ</b></blockquote>",
+        "language_button": "🌍 Язык системы",
+        "news_toggle_button": "🔔 Авто-Оповещения",
+        "news_status": "<blockquote><b>⚙️ ПАНЕЛЬ НАСТРОЕК</b></blockquote>\n\n<pre>Статус: {status}</pre>",
+        "on": "[ АКТИВНО ]",
+        "off": "[ ОТКЛЮЧЕНО ]",
         "error_timeout": "<blockquote><b>⏱️ ПРЕВЫШЕН ЛИМИТ ВРЕМЕНИ</b></blockquote>",
         "error_connection": "<blockquote><b>🌐 ОШИБКА СОЕДИНЕНИЯ</b></blockquote>",
         "error_generic": "<blockquote><b>❌ КРИТИЧЕСКАЯ ОШИБКА</b></blockquote>",
     },
-    
     "hi": {
-        "welcome": "<blockquote><b>✦ QUANTUM TOKEN PRO ✦</b></blockquote>\n\nआपका प्रोफेशनल टोकन कमांड सेंटर।",
-        "choose_language": "<blockquote><b>🌍 भाषा सेटिंग्स</b></blockquote>\n\n<i>अपनी भाषा चुनें:</i>",
-        "language_saved": "<blockquote><b>✅ सेटिंग्स अपडेटेड</b></blockquote>\n\n<i>भाषा सफलतापूर्वक सहेजी गई।</i>",
-        "main_menu": "<blockquote><b>❖ मुख्य डैशबोर्ड</b></blockquote>\n\n<b>📊 लाइव कीमतें</b>\n<b>📰 बाज़ार समाचार</b>\n<b>🔁 एक्सचेंज हब</b>\n<b>⚙️ सिस्टम सेटिंग्स</b>",
-        "prices_button": "📊 लाइव कीमतें",
+        "welcome": "<blockquote><b>✦ NEXUS ANALYTICS ✦</b></blockquote>\n\n<b>एडवांस्ड मार्केट डेटा टर्मिनल</b>\n\n<pre>स्थिति: ऑनलाइन</pre>",
+        "choose_language": "<blockquote><b>🌍 क्षेत्रीय सेटिंग्स</b></blockquote>",
+        "language_saved": "<blockquote><b>✅ प्राथमिकता अपडेट की गई</b></blockquote>",
+        "main_menu": "<blockquote><b>❖ मुख्य कंसोल</b></blockquote>",
+        "prices_button": "📊 मार्केट डेटा",
         "news_button": "📰 समाचार फीड",
-        "converter_button": "🔁 एक्सचेंज हब",
-        "settings_button": "⚙️ सेटिंग्स",
-        "help_button": "❓ सहायता",
-        "back_button": "⬅️ पीछे जाएँ",
+        "converter_button": "🔁 कन्वर्जन इंजन",
+        "settings_button": "⚙️ सिस्टम सेटिंग्स",
+        "help_button": "❓ मैन्युअल",
+        "back_button": "⬅️ वापस जाएँ",
+        "refresh_button": "🔄 रिफ्रेश",
+        "home_button": "🏠 कंसोल",
+        "prices_title": "<blockquote><b>📊 मार्केट एनालिटिक्स</b></blockquote>",
+        "coin_detail_header": "<blockquote><b>{emoji} {name} ({symbol})</b></blockquote>",
+        "price_label": "❖ <b>वर्तमान कीमत:</b>",
+        "change_label": "❖ <b>24 घंटे का बदलाव:</b>",
+        "high_label": "📈 <b>24 घंटे का उच्चतम:</b>",
+        "low_label": "📉 <b>24 घंटे का निम्नतम:</b>",
+        "market_cap_label": "🌍 <b>मार्केट कैप:</b>",
+        "volume_label": "💸 <b>24 घंटे का वॉल्यूम:</b>",
+        "source_label": "<pre>स्रोत: API</pre>",
+        "generating_chart": "<blockquote><b>📊 चार्ट लोड हो रहा है...</b></blockquote>",
+        "chart_ready": "<blockquote><b>📈 चार्ट तैयार है</b></blockquote>",
+        "chart_error": "<blockquote><b>⚠️ त्रुटि</b></blockquote>",
+        "settings_title": "<blockquote><b>⚙️ सिस्टम सेटिंग्स</b></blockquote>",
+        "language_button": "🌍 भाषा सेटिंग्स",
+        "news_toggle_button": "🔔 ऑटो-अलर्ट",
+        "news_status": "<blockquote><b>⚙️ सेटिंग्स डैशबोर्ड</b></blockquote>\n\n<pre>अलर्ट: {status}</pre>",
+        "on": "[ सक्रिय ]",
+        "off": "[ निष्क्रिय ]",
     },
-    
     "zh": {
-        "welcome": "<blockquote><b>✦ QUANTUM TOKEN PRO ✦</b></blockquote>\n\n欢迎使用您的专业代币指挥中心。",
-        "choose_language": "<blockquote><b>🌍 系统语言设置</b></blockquote>\n\n<i>请选择您的首选操作语言：</i>",
-        "language_saved": "<blockquote><b>✅ 偏好已保存</b></blockquote>\n\n<i>您的界面语言已成功更新。</i>",
-        "main_menu": "<blockquote><b>❖ 主控制台</b></blockquote>\n\n<b>📊 实时市场</b>\n<b>📰 全球新闻</b>\n<b>🔁 兑换引擎</b>\n<b>⚙️ 系统参数</b>",
-        "prices_button": "📊 实时市场",
-        "news_button": "📰 新闻资讯",
+        "welcome": "<blockquote><b>✦ NEXUS ANALYTICS ✦</b></blockquote>\n\n<b>高级市场数据终端</b>",
+        "choose_language": "<blockquote><b>🌍 区域设置</b></blockquote>",
+        "language_saved": "<blockquote><b>✅ 首选项已更新</b></blockquote>",
+        "main_menu": "<blockquote><b>❖ 主控制台</b></blockquote>",
+        "prices_button": "📊 市场数据",
+        "news_button": "📰 新闻源",
         "converter_button": "🔁 兑换引擎",
-        "settings_button": "⚙️ 系统参数",
-        "help_button": "❓ 系统帮助",
+        "settings_button": "⚙️ 系统设置",
+        "help_button": "❓ 手册",
         "back_button": "⬅️ 返回",
+        "refresh_button": "🔄 刷新",
+        "home_button": "🏠 主控制台",
+        "prices_title": "<blockquote><b>📊 市场分析</b></blockquote>",
+        "coin_detail_header": "<blockquote><b>{emoji} {name} ({symbol})</b></blockquote>",
+        "price_label": "❖ <b>现价:</b>",
+        "change_label": "❖ <b>24h 涨幅:</b>",
+        "high_label": "📈 <b>24h 最高:</b>",
+        "low_label": "📉 <b>24h 最低:</b>",
+        "market_cap_label": "🌍 <b>市值:</b>",
+        "volume_label": "💸 <b>24h 成交量:</b>",
+        "source_label": "<pre>数据来源: API</pre>",
+        "generating_chart": "<blockquote><b>📊 正在生成图表...</b></blockquote>",
+        "chart_ready": "<blockquote><b>📈 图表已生成</b></blockquote>",
+        "chart_error": "<blockquote><b>⚠️ 错误</b></blockquote>",
+        "settings_title": "<blockquote><b>⚙️ 系统设置</b></blockquote>",
+        "language_button": "🌍 语言设置",
+        "news_toggle_button": "🔔 自动警报",
+        "news_status": "<blockquote><b>⚙️ 设置面板</b></blockquote>\n\n<pre>警报: {status}</pre>",
+        "on": "[ 启用 ]",
+        "off": "[ 禁用 ]",
     },
-    
     "ja": {
-        "welcome": "<blockquote><b>✦ QUANTUM TOKEN PRO ✦</b></blockquote>\n\nプロフェッショナルなトークンコマンドセンターへようこそ。",
-        "choose_language": "<blockquote><b>🌍 言語設定</b></blockquote>\n\n<i>希望する言語を選択してください:</i>",
-        "language_saved": "<blockquote><b>✅ 設定完了</b></blockquote>\n\n<i>言語設定が更新されました。</i>",
-        "main_menu": "<blockquote><b>❖ メインダッシュボード</b></blockquote>\n\n<b>📊 ライブマーケット</b>\n<b>📰 グローバルニュース</b>\n<b>🔁 為替ハブ</b>\n<b>⚙️ システム設定</b>",
-        "prices_button": "📊 ライブマーケット",
+        "welcome": "<blockquote><b>✦ NEXUS ANALYTICS ✦</b></blockquote>\n\n<b>高度市場データターミナル</b>",
+        "choose_language": "<blockquote><b>🌍 地域設定</b></blockquote>",
+        "language_saved": "<blockquote><b>✅ 設定が更新されました</b></blockquote>",
+        "main_menu": "<blockquote><b>❖ メインコンソール</b></blockquote>",
+        "prices_button": "📊 市場データ",
         "news_button": "📰 ニュースフィード",
-        "converter_button": "🔁 為替ハブ",
-        "settings_button": "⚙️ 設定",
-        "help_button": "❓ ヘルプ",
+        "converter_button": "🔁 変換エンジン",
+        "settings_button": "⚙️ システム設定",
+        "help_button": "❓ マニュアル",
         "back_button": "⬅️ 戻る",
+        "refresh_button": "🔄 更新",
+        "home_button": "🏠 ホーム",
+        "prices_title": "<blockquote><b>📊 市場分析</b></blockquote>",
+        "coin_detail_header": "<blockquote><b>{emoji} {name} ({symbol})</b></blockquote>",
+        "price_label": "❖ <b>現在価格:</b>",
+        "change_label": "❖ <b>24時間変動:</b>",
+        "high_label": "📈 <b>24時間高値:</b>",
+        "low_label": "📉 <b>24時間安値:</b>",
+        "market_cap_label": "🌍 <b>時価総額:</b>",
+        "volume_label": "💸 <b>24時間取引高:</b>",
+        "source_label": "<pre>データソース: API</pre>",
+        "generating_chart": "<blockquote><b>📊 チャート生成中...</b></blockquote>",
+        "chart_ready": "<blockquote><b>📈 チャート準備完了</b></blockquote>",
+        "chart_error": "<blockquote><b>⚠️ エラー</b></blockquote>",
+        "settings_title": "<blockquote><b>⚙️ システム設定</b></blockquote>",
+        "language_button": "🌍 言語設定",
+        "news_toggle_button": "🔔 自動アラート",
+        "news_status": "<blockquote><b>⚙️ 設定ダッシュボード</b></blockquote>\n\n<pre>アラート: {status}</pre>",
+        "on": "[ 有効 ]",
+        "off": "[ 無効 ]",
     },
 }
-
 
 def get_message(lang: str, key: str, **kwargs) -> str:
     """
@@ -355,18 +313,15 @@ def get_message(lang: str, key: str, **kwargs) -> str:
     Returns:
         Translated and formatted message
     """
-    
-    # Fallback to English if language not found
     messages = MESSAGES.get(lang, MESSAGES["en"])
     message = messages.get(key, MESSAGES["en"].get(key, f"[{key}]"))
     
-    # Format with provided kwargs
     try:
         return message.format(**kwargs) if kwargs else message
     except KeyError as e:
         return f"[Missing: {e}]"
 
-
 def get_language_name(lang_code: str) -> str:
     """Get display name for language code"""
     return LANGUAGES.get(lang_code, lang_code)
+

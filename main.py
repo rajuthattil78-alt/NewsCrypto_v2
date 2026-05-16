@@ -70,6 +70,20 @@ class ConverterStates(StatesGroup):
 # UTILITIES
 # ============================================================================
 
+async def send_text_menu(query: CallbackQuery, text: str, reply_markup: InlineKeyboardMarkup):
+    if query.message.photo:
+        await query.message.delete()
+        await bot.send_message(query.from_user.id, text=text, reply_markup=reply_markup)
+    else:
+        try:
+            await query.message.edit_text(text=text, reply_markup=reply_markup)
+        except Exception:
+            await query.message.delete()
+            await bot.send_message(query.from_user.id, text=text, reply_markup=reply_markup)
+
+# ============================================================================
+
+
 def get_user_lang(user_id: int) -> str:
     """Get user's preferred language"""
     user = db.get_user(user_id)
@@ -86,36 +100,35 @@ def create_main_menu(lang: str) -> InlineKeyboardMarkup:
                 InlineKeyboardButton(
                     text=get_message(lang, "prices_button"),
                     callback_data="menu_prices",
-                    style = "primary"
+                    style="primary"
                 ),
                 InlineKeyboardButton(
                     text=get_message(lang, "news_button"),
-                    callback_data="menu_news",
-                    style = "primary"
+                    callback_data="news_fetch",
+                    style="primary"
                 ),
             ],
             [
                 InlineKeyboardButton(
                     text=get_message(lang, "converter_button"),
                     callback_data="menu_converter",
-                    style = "primary"
+                    style="danger"
                 ),
                 InlineKeyboardButton(
                     text=get_message(lang, "settings_button"),
                     callback_data="menu_settings",
-                    style="primary"
+                    style="danger"
                 ),
             ],
             [
                 InlineKeyboardButton(
-                    text="❓Help",
+                    text=get_message(lang, "help_button"),
                     callback_data="menu_help",
                     style="danger"
                 ),
             ]
         ]
     )
-
 
 def create_coins_keyboard(lang: str, columns: int = 3) -> InlineKeyboardMarkup:
     """Create cryptocurrency selection keyboard"""
@@ -136,7 +149,7 @@ def create_coins_keyboard(lang: str, columns: int = 3) -> InlineKeyboardMarkup:
         InlineKeyboardButton(
             text=get_message(lang, "back_button"),
             callback_data="back_to_menu",
-            style = "success"
+            style="danger"
         )
     ])
     
@@ -150,7 +163,8 @@ def create_languages_keyboard() -> InlineKeyboardMarkup:
         buttons.append(
             InlineKeyboardButton(
                 text=lang_name,
-                callback_data=f"lang_{lang_code}"
+                callback_data=f"lang_{lang_code}",
+                style="primary"
             )
         )
     
@@ -176,26 +190,13 @@ async def start_handler(message: Message):
     # Get user's language
     lang = get_user_lang(user_id)
 
-    STICKER_ID = "CAACAgQAAxkBAAIHymnbmeSUnoy_sEwTDmuAEEDTNQsaAALfAQAC4cUTJcVPlLQ67DKQOwQ"
-    try:
-
-        sent_sticker_msg = await message.answer_sticker(sticker=STICKER_ID)
-        await asyncio.sleep(2)
-            
-            # 3. Delete the sticker message
-        await sent_sticker_msg.delete()
-    except Exception as e:
-        pass
-    
-    # Welcome message
-    await message.answer(
-        f"✨Welcome <b>{user_name}! ✨</b>\n\n{get_message(lang, 'welcome')}",
-        reply_markup=create_main_menu(lang),message_effect_id="5159385139981059251"
+    photo_id = "AgACAgUAAxkBAAMGagiIr57PseqCWHiVqPs29vD0zdQAAsARaxv0N0FU-2WxQ-2wkfUBAAMCAAN5AAM7BA"
+    await message.answer_photo(
+        photo=photo_id,
+        caption=get_message(lang, 'welcome'),
+        reply_markup=create_main_menu(lang)
     )
-    #5107584321108051014
-    #5159385139981059251
-    #5046509860389126442
-    #5104841245755180586
+    
 
 
 @dp.message(Command("help"))
@@ -243,7 +244,7 @@ async def help_handler(message: Message):
                 InlineKeyboardButton(
                     text=get_message(lang, "home_button"),
                     callback_data="back_to_menu",
-                    style="success"
+                    style="danger"
                 )
             ]]
         ),disable_web_page_preview=True
@@ -288,17 +289,16 @@ async def helper_news(query: CallbackQuery):
         "<i>❕<a href='https://t.me/gojo16s'>Developer</a></i>"
         )
         
-    await query.message.edit_text(
-        help_text,
-        reply_markup=InlineKeyboardMarkup(
+    await send_text_menu(query, help_text,
+        InlineKeyboardMarkup(
             inline_keyboard=[[
                 InlineKeyboardButton(
                     text=get_message(lang, "back_button"),
                     callback_data="back_to_menu",
-                    style = "success"
+                    style="danger"
                 )
             ]]
-        ),disable_web_page_preview=True
+        )
     )
 
 # ============================================================================
@@ -311,19 +311,11 @@ async def prices_menu(query: CallbackQuery):
     await query.answer()
     lang = get_user_lang(query.from_user.id)
     
-    try:
-        await query.message.edit_text(
-            get_message(lang, "prices_title"),
-            reply_markup=create_coins_keyboard(lang)
-        )
-    except:
-        # fallback if message is photo (chart case)
-        await query.message.delete()
-        await bot.send_message(
-            chat_id=query.from_user.id,
-            text=get_message(lang, "prices_title"),
-            reply_markup=create_coins_keyboard(lang)
-        )
+    await send_text_menu(
+        query,
+        get_message(lang, "prices_title"),
+        create_coins_keyboard(lang)
+    )
 
 @dp.callback_query(StateFilter(None), F.data.startswith("coin_"))
 async def show_coin_price(query: CallbackQuery):
@@ -396,7 +388,7 @@ async def show_coin_price(query: CallbackQuery):
                     InlineKeyboardButton(
                         text=get_message(lang, "back_button"),
                         callback_data="menu_prices",
-                        style="success"
+                        style="danger"
                     ),
                 ],
             ]
@@ -487,37 +479,26 @@ async def news_menu(query: CallbackQuery):
     await query.answer()
     lang = get_user_lang(query.from_user.id)
     
-    user = db.get_user(query.from_user.id)
-    news_enabled = user.get("news_subscription", False) if user else False
-    
-    status_text = get_message(lang, "on") if news_enabled else get_message(lang, "off")
-    
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
             [
                 InlineKeyboardButton(
-                    text="📰 Check News",
-                    callback_data="news_fetch"
-                ),
-                InlineKeyboardButton(
-                    text="🕯️ Toggle",
-                    callback_data="news_toggle"
+                    text="📰 Check Live News",
+                    callback_data="news_fetch",
+                    style="primary"
                 ),
             ],
             [
                 InlineKeyboardButton(
                     text=get_message(lang, "back_button"),
                     callback_data="back_to_menu",
-                    style = "success"
+                    style="danger"
                 ),
             ],
         ]
     )
     
-    await query.message.edit_text(
-        get_message(lang, "news_status", status=status_text),
-        reply_markup=keyboard
-    )
+    await send_text_menu(query, get_message(lang, "latest_news"), keyboard)
 
 
 @dp.callback_query(F.data == "news_fetch")
@@ -527,8 +508,10 @@ async def fetch_news(query: CallbackQuery):
     lang = get_user_lang(query.from_user.id)
     
     # Show loading
-    await query.message.edit_text(
-        get_message(lang, "fetching_news")
+    await send_text_menu(
+        query,
+        get_message(lang, "fetching_news"),
+        None
     )
     
     # Show typing action
@@ -539,8 +522,9 @@ async def fetch_news(query: CallbackQuery):
         news_items = await api_utils.fetch_crypto_news(limit=5)
         
         if not news_items:
-            await query.message.edit_text(
-                get_message(lang, "news_unavailable")
+            await bot.send_message(
+                chat_id=query.from_user.id,
+                text=get_message(lang, "news_unavailable")
             )
             return
         
@@ -556,18 +540,23 @@ async def fetch_news(query: CallbackQuery):
             inline_keyboard=[[
                 InlineKeyboardButton(
                     text=get_message(lang, "back_button"),
-                    callback_data="menu_news",
-                    style="success"
+                    callback_data="back_to_menu",
+                    style="danger"
                 )
             ]]
         )
         
-        await query.message.edit_text(news_text, reply_markup=keyboard)
+        await bot.send_message(
+            chat_id=query.from_user.id,
+            text=news_text,
+            reply_markup=keyboard
+        )
     
     except Exception as e:
         logger.error(f"❌ News error: {e}")
-        await query.message.edit_text(
-            get_message(lang, "error_generic")
+        await bot.send_message(
+            chat_id=query.from_user.id,
+            text=get_message(lang, "error_generic")
         )
 
 
@@ -592,15 +581,16 @@ async def toggle_news(query: CallbackQuery):
         inline_keyboard=[[
             InlineKeyboardButton(
                 text=get_message(lang, "back_button"),
-                callback_data="menu_news",
+                callback_data="menu_settings",
                 style = "success"
             )
         ]]
     )
     
-    await query.message.edit_text(
-        get_message(lang, "news_status", status=status_text),
-        reply_markup=keyboard
+    await send_text_menu(
+        query,
+        f"{get_message(lang, 'settings_title')}\n\n{get_message(lang, 'news_status', status=status_text)}",
+        keyboard
     )
 
 
@@ -616,10 +606,7 @@ async def converter_start(query: CallbackQuery, state: FSMContext):
     
     await state.set_state(ConverterStates.select_source_coin)
     
-    await query.message.edit_text(
-        get_message(lang, "select_coin"),
-        reply_markup=create_coins_keyboard(lang)
-    )
+    await send_text_menu(query, get_message(lang, "select_coin"), create_coins_keyboard(lang))
 
 
 @dp.callback_query(
@@ -640,26 +627,26 @@ async def converter_select_type(query: CallbackQuery, state: FSMContext):
             [
                 InlineKeyboardButton(
                     text=get_message(lang, "to_fiat_button"),
-                    callback_data="type_fiat"
+                    callback_data="type_fiat",
+                    style="primary"
                 ),
                 InlineKeyboardButton(
                     text=get_message(lang, "to_crypto_button"),
-                    callback_data="type_crypto"
+                    callback_data="type_crypto",
+                    style="primary"
                 ),
             ],
             [
                 InlineKeyboardButton(
                     text=get_message(lang, "back_button"),
-                    callback_data="back_to_menu"
+                    callback_data="back_to_menu",
+                    style="danger"
                 ),
             ],
         ]
     )
     
-    await query.message.edit_text(
-        get_message(lang, "select_type"),
-        reply_markup=keyboard
-    )
+    await send_text_menu(query, get_message(lang, "select_type"), keyboard)
 
 
 @dp.callback_query(
@@ -680,22 +667,21 @@ async def converter_select_fiat(query: CallbackQuery, state: FSMContext):
         buttons.append(
             InlineKeyboardButton(
                 text=f"{fiat_info['flag']} {code.upper()}",
-                callback_data=f"fiat_{code}"
+                callback_data=f"fiat_{code}",
+                style="primary"
             )
         )
     
     keyboard = [buttons[i:i+2] for i in range(0, len(buttons), 2)]
     keyboard.append([
         InlineKeyboardButton(
-            text=get_message(lang, "back_button"),
-            callback_data="back_to_menu"
-        )
+                    text=get_message(lang, "back_button"),
+                    callback_data="back_to_menu",
+                    style="danger"
+                )
     ])
     
-    await query.message.edit_text(
-        get_message(lang, "select_target"),
-        reply_markup=InlineKeyboardMarkup(inline_keyboard=keyboard)
-    )
+    await send_text_menu(query, get_message(lang, "select_target"), InlineKeyboardMarkup(inline_keyboard=keyboard))
 
 
 @dp.callback_query(
@@ -720,22 +706,21 @@ async def converter_select_crypto(query: CallbackQuery, state: FSMContext):
             buttons.append(
                 InlineKeyboardButton(
                     text=f"🪙 {symbol}",
-                    callback_data=f"crypto_{symbol}"
+                    callback_data=f"crypto_{symbol}",
+                    style="primary"
                 )
             )
     
     keyboard = [buttons[i:i+3] for i in range(0, len(buttons), 3)]
     keyboard.append([
         InlineKeyboardButton(
-            text=get_message(lang, "back_button"),
-            callback_data="back_to_menu"
-        )
+                    text=get_message(lang, "back_button"),
+                    callback_data="back_to_menu",
+                    style="danger"
+                )
     ])
     
-    await query.message.edit_text(
-        get_message(lang, "select_target"),
-        reply_markup=InlineKeyboardMarkup(inline_keyboard=keyboard)
-    )
+    await send_text_menu(query, get_message(lang, "select_target"), InlineKeyboardMarkup(inline_keyboard=keyboard))
 
 
 @dp.callback_query(
@@ -760,9 +745,7 @@ async def converter_enter_amount(query: CallbackQuery, state: FSMContext):
     
     coin_name = config.SUPPORTED_COINS[source]["name"]
     
-    await query.message.edit_text(
-        get_message(lang, "enter_amount", coin=f"{coin_name} ({source})")
-    )
+    await send_text_menu(query, get_message(lang, "enter_amount", coin=f"{coin_name} ({source})"), None)
 
 @dp.message(ConverterStates.enter_amount)
 async def converter_calculate(message: Message, state: FSMContext):
@@ -866,7 +849,8 @@ async def converter_calculate(message: Message, state: FSMContext):
                 ),
                 InlineKeyboardButton(
                     text=get_message(lang, "home_button"),
-                    callback_data="back_to_menu"
+                    callback_data="back_to_menu",
+                    style="danger"
                 ),
             ]]
         )
@@ -893,27 +877,37 @@ async def settings_menu(query: CallbackQuery):
     await query.answer()
     lang = get_user_lang(query.from_user.id)
     
+    user = db.get_user(query.from_user.id)
+    news_enabled = user.get("news_subscription", False) if user else False
+    
+    status_text = get_message(lang, "on") if news_enabled else get_message(lang, "off")
+    
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
             [
                 InlineKeyboardButton(
                     text=get_message(lang, "language_button"),
-                    callback_data="settings_language"
+                    callback_data="settings_language",
+                    style="primary"
+                ),
+                InlineKeyboardButton(
+                    text=get_message(lang, "news_toggle_button"),
+                    callback_data="news_toggle",
+                    style="success" if news_enabled else "danger"
                 ),
             ],
             [
                 InlineKeyboardButton(
                     text=get_message(lang, "back_button"),
-                    callback_data="back_to_menu"
+                    callback_data="back_to_menu",
+                    style="danger"
                 ),
             ],
         ]
     )
     
-    await query.message.edit_text(
-        get_message(lang, "settings_title"),
-        reply_markup=keyboard
-    )
+    text = f"{get_message(lang, 'settings_title')}\n\n{get_message(lang, 'news_status', status=status_text)}"
+    await send_text_menu(query, text, keyboard)
 
 
 @dp.callback_query(F.data == "settings_language")
@@ -962,8 +956,12 @@ async def back_to_menu(query: CallbackQuery, state: FSMContext):
     
     await state.clear()
     
-    await query.message.edit_text(
-        get_message(lang, "main_menu"),
+    await query.message.delete()
+    photo_id = "AgACAgUAAxkBAAMGagiIr57PseqCWHiVqPs29vD0zdQAAsARaxv0N0FU-2WxQ-2wkfUBAAMCAAN5AAM7BA"
+    await bot.send_photo(
+        chat_id=query.from_user.id,
+        photo=photo_id,
+        caption=get_message(lang, "main_menu"),
         reply_markup=create_main_menu(lang)
     )
 
@@ -1013,7 +1011,7 @@ async def background_broadcast_news():
                             inline_keyboard=[[
                                 InlineKeyboardButton(
                                     text="📰 More News",
-                                    callback_data="menu_news"
+                                    callback_data="menu_settings"
                                 )
                             ]]
                         )
